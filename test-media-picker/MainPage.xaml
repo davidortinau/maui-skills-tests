@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestMediaPicker.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Label
+                Text="Media Picker Test"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                Text="Take a photo or pick from gallery"
+                Style="{StaticResource SubHeadline}"
+                SemanticProperties.HeadingLevel="Level2" />
+
+            <Button
+                x:Name="PickPhotoBtn"
+                Text="Pick Photo from Gallery"
+                Clicked="OnPickPhotoClicked"
+                HorizontalOptions="Fill" />
+
+            <Button
+                x:Name="CapturePhotoBtn"
+                Text="Take Photo with Camera"
+                Clicked="OnCapturePhotoClicked"
+                HorizontalOptions="Fill" />
+
+            <Image
+                x:Name="SelectedImage"
+                HeightRequest="300"
+                Aspect="AspectFit"
+                SemanticProperties.Description="Selected or captured photo" />
+
+            <Label
+                x:Name="StatusLabel"
+                Text="Select or capture a photo"
+                HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

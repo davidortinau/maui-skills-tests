@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestRestApi.MainPage"
+             Title="REST API Demo">
+
+    <Grid RowDefinitions="Auto,*" Padding="20">
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Label
+                Text="REST API Demo"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Button
+                x:Name="FetchBtn"
+                Text="Fetch Posts"
+                Clicked="OnFetchClicked"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="StatusLabel"
+                Text="Click 'Fetch Posts' to load data"
+                HorizontalOptions="Center"
+                TextColor="Gray" />
+        </VerticalStackLayout>
+
+        <CollectionView x:Name="PostsCollectionView" Grid.Row="1" Margin="0,10,0,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="10" BorderColor="LightGray" CornerRadius="8">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="16" LineBreakMode="WordWrap" />
+                            <Label Text="{Binding Body}" FontSize="14" TextColor="Gray" LineBreakMode="WordWrap" />
+                            <Label Text="{Binding Id, StringFormat='Post ID: {0}'}" FontSize="12" TextColor="DarkGray" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,1 @@
+-v --force --timestamp=none --sign - /Users/davidortinau/work/maui-skills-tests/test-sqlite-database/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/TestSqliteDatabase.app/Contents/MonoBundle/libe_sqlite3.dylib

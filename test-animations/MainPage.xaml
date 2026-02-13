@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestAnimations.MainPage">
+
+    <ScrollView x:Name="MainContent" Opacity="0">
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Image
+                x:Name="BotImage"
+                Source="dotnet_bot.png"
+                HeightRequest="185"
+                Aspect="AspectFit"
+                SemanticProperties.Description="dot net bot in a submarine number ten" />
+
+            <Label
+                Text="Animation Demo"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                Text="This page demonstrates MAUI animations"
+                Style="{StaticResource SubHeadline}"
+                SemanticProperties.HeadingLevel="Level2" />
+
+            <!-- Bounce Button -->
+            <Button
+                x:Name="BounceBtn"
+                Text="Tap me to bounce!" 
+                SemanticProperties.Hint="Tapping this button triggers a bounce animation"
+                Clicked="OnBounceBtnClicked"
+                HorizontalOptions="Fill" />
+
+            <!-- Rotation Element using Border (replaces obsolete Frame) -->
+            <Border
+                x:Name="RotatingBorder"
+                BackgroundColor="{StaticResource Primary}"
+                WidthRequest="100"
+                HeightRequest="100"
+                StrokeShape="RoundRectangle 10"
+                HorizontalOptions="Center">
+                <Label 
+                    Text="Spin!"
+                    TextColor="White"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    FontAttributes="Bold" />
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnRotatingBorderTapped" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <!-- Counter Button -->
+            <Button
+                x:Name="CounterBtn"
+                Text="Click me" 
+                SemanticProperties.Hint="Counts the number of times you click"
+                Clicked="OnCounterClicked"
+                HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

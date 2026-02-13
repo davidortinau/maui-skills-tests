@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    PERFORMANCE OPTIMIZATIONS APPLIED:
+    1. x:DataType enables compiled bindings (8-20x faster than reflection)
+    2. Grid used instead of nested StackLayouts (single-pass layout)
+    3. OneTime binding for static data (no change tracking overhead)
+    4. Explicit dimensions reduce measure passes
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TestPerformance.ViewModels"
+             x:Class="TestPerformance.MainPage"
+             x:DataType="vm:MainViewModel">
+
+    <ScrollView>
+        <!-- 
+            LAYOUT OPTIMIZATION: Grid preferred over nested StackLayouts
+            - Grid resolves layout in a single pass
+            - StackLayout nesting causes multiple measure/arrange passes
+            - Use RowDefinitions with Auto/Star for flexible sizing
+        -->
+        <Grid Padding="30,0" 
+              RowSpacing="25"
+              RowDefinitions="Auto,Auto,Auto,Auto">
+            
+            <!-- Image with explicit dimensions reduces measure passes -->
+            <Image Grid.Row="0"
+                   Source="dotnet_bot.png"
+                   HeightRequest="185"
+                   WidthRequest="300"
+                   Aspect="AspectFit"
+                   SemanticProperties.Description="{Binding BotDescription, Mode=OneTime}" />
+
+            <!-- 
+                ONETIME BINDING: For static data that never changes
+                - No change tracking overhead
+                - Binding resolves once during initialization
+                - Use for labels, descriptions, static content
+            -->
+            <Label Grid.Row="1"
+                   Text="{Binding WelcomeTitle, Mode=OneTime}"
+                   Style="{StaticResource Headline}"
+                   SemanticProperties.HeadingLevel="Level1" />
+
+            <Label Grid.Row="2"
+                   Text="{Binding WelcomeSubtitle, Mode=OneTime}"
+                   Style="{StaticResource SubHeadline}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   SemanticProperties.Description="Welcome to dot net Multi platform App U I" />
+
+            <!-- Dynamic binding (default OneWay) - tracks changes to CounterText -->
+            <Button Grid.Row="3"
+                    x:Name="CounterBtn"
+                    Text="{Binding CounterText}" 
+                    SemanticProperties.Hint="Counts the number of times you click"
+                    Clicked="OnCounterClicked"
+                    HorizontalOptions="Fill" />
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

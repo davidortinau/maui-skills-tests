@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestPermissions.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="15"
+            VerticalOptions="Center">
+
+            <Label
+                Text="Permissions Test"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <!-- Camera Permission Section -->
+            <Frame BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#2A2A2A}" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Camera Permission" FontSize="18" FontAttributes="Bold" />
+                    <Label x:Name="CameraStatusLabel" Text="Status: Unknown" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Button Text="Check Camera" Clicked="OnCheckCameraClicked" />
+                        <Button Text="Request Camera" Clicked="OnRequestCameraClicked" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Location Permission Section -->
+            <Frame BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#2A2A2A}" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Location Permission" FontSize="18" FontAttributes="Bold" />
+                    <Label x:Name="LocationStatusLabel" Text="Status: Unknown" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Button Text="Check Location" Clicked="OnCheckLocationClicked" />
+                        <Button Text="Request Location" Clicked="OnRequestLocationClicked" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Status Descriptions -->
+            <Frame BackgroundColor="{AppThemeBinding Light=#E8F5E9, Dark=#1B5E20}" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="PermissionStatus Values:" FontAttributes="Bold" />
+                    <Label Text="• Granted - Permission allowed" FontSize="12" />
+                    <Label Text="• Denied - User denied permission" FontSize="12" />
+                    <Label Text="• Disabled - Feature disabled on device" FontSize="12" />
+                    <Label Text="• Restricted - Limited by policy (parental)" FontSize="12" />
+                    <Label Text="• Limited - Partial access (iOS photos)" FontSize="12" />
+                    <Label Text="• Unknown - Not supported on platform" FontSize="12" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Last Action Log -->
+            <Label x:Name="ActionLogLabel" Text="" FontSize="12" TextColor="Gray" HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

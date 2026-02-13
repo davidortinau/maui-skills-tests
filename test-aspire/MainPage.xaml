@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestAspire.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Image
+                Source="dotnet_bot.png"
+                HeightRequest="185"
+                Aspect="AspectFit"
+                SemanticProperties.Description="dot net bot in a submarine number ten" />
+
+            <Label
+                Text="MAUI + Aspire Test"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                x:Name="ApiEndpointLabel"
+                Text="API Endpoint: Loading..."
+                Style="{StaticResource SubHeadline}"
+                SemanticProperties.HeadingLevel="Level2" />
+
+            <Button
+                x:Name="FetchWeatherBtn"
+                Text="Fetch Weather from Aspire API" 
+                SemanticProperties.Hint="Calls the Aspire-hosted weather API"
+                Clicked="OnFetchWeatherClicked"
+                HorizontalOptions="Fill" />
+
+            <ActivityIndicator
+                x:Name="LoadingIndicator"
+                IsVisible="False"
+                IsRunning="False"
+                Color="{StaticResource Primary}" />
+
+            <Label
+                x:Name="StatusLabel"
+                Text=""
+                TextColor="Gray"
+                HorizontalOptions="Center" />
+
+            <Frame
+                x:Name="ResultsFrame"
+                BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}"
+                Padding="15"
+                CornerRadius="10"
+                IsVisible="False">
+                <VerticalStackLayout x:Name="ResultsStack" Spacing="10">
+                    <Label Text="Weather Forecast" FontAttributes="Bold" FontSize="18" />
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

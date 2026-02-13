@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+	<application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true">
+		<!-- FCM messaging service -->
+		<service android:name=".PushNotificationFirebaseMessagingService" android:exported="false">
+			<intent-filter>
+				<action android:name="com.google.firebase.MESSAGING_EVENT" />
+			</intent-filter>
+		</service>
+		<!-- Default notification channel for FCM -->
+		<meta-data android:name="com.google.firebase.messaging.default_notification_channel_id"
+				   android:value="default_channel" />
+	</application>
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+	<uses-permission android:name="android.permission.INTERNET" />
+	<!-- Required for Android 13+ (API 33) to show notifications -->
+	<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+</manifest>

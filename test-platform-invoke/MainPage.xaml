@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestPlatformInvoke.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Image
+                Source="dotnet_bot.png"
+                HeightRequest="185"
+                Aspect="AspectFit"
+                SemanticProperties.Description="dot net bot in a submarine number ten" />
+
+            <Label
+                Text="Platform Invoke Test"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                Text="Device Information from Platform APIs"
+                Style="{StaticResource SubHeadline}"
+                SemanticProperties.HeadingLevel="Level2" />
+
+            <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}" 
+                   Padding="20" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Platform:" FontAttributes="Bold" />
+                    <Label x:Name="PlatformLabel" Text="Loading..." />
+                    
+                    <Label Text="Device Name:" FontAttributes="Bold" />
+                    <Label x:Name="DeviceNameLabel" Text="Loading..." />
+                    
+                    <Label Text="OS Version:" FontAttributes="Bold" />
+                    <Label x:Name="OsVersionLabel" Text="Loading..." />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button
+                x:Name="RefreshBtn"
+                Text="Refresh Device Info" 
+                SemanticProperties.Hint="Refreshes device information from platform APIs"
+                Clicked="OnRefreshClicked"
+                HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

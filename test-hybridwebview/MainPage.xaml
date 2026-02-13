@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestHybridWebView.MainPage">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto">
+        
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Padding="20,10" Spacing="5" BackgroundColor="#512bd4">
+            <Label Text="HybridWebView Test" 
+                   FontSize="24" FontAttributes="Bold" TextColor="White"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Bidirectional JS ↔ C# Communication" 
+                   FontSize="14" TextColor="White" />
+        </VerticalStackLayout>
+        
+        <!-- HybridWebView -->
+        <HybridWebView x:Name="hybridWebView"
+                       Grid.Row="1"
+                       DefaultFile="index.html"
+                       RawMessageReceived="OnRawMessageReceived"
+                       HorizontalOptions="Fill"
+                       VerticalOptions="Fill" />
+        
+        <!-- C# to JS Buttons -->
+        <VerticalStackLayout Grid.Row="2" Padding="10" Spacing="5" BackgroundColor="#f0f0f0">
+            <Label Text="C# → JavaScript" FontAttributes="Bold" />
+            <HorizontalStackLayout Spacing="5">
+                <Button Text="Call JS addNumbers" Clicked="OnCallJsAddNumbers" />
+                <Button Text="Call JS greetPerson" Clicked="OnCallJsGreetPerson" />
+                <Button Text="Call JS getPerson" Clicked="OnCallJsGetPerson" />
+                <Button Text="Send Raw Message" Clicked="OnSendRawMessage" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+        
+        <!-- Results Display -->
+        <Frame Grid.Row="3" Margin="10" Padding="10" BackgroundColor="White" BorderColor="#ddd">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="C# Results:" FontAttributes="Bold" />
+                <Label x:Name="ResultsLabel" Text="Press a button to see results..." TextColor="Gray" />
+            </VerticalStackLayout>
+        </Frame>
+        
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestAuthentication.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25"
+            VerticalOptions="Center">
+            
+            <Image
+                Source="dotnet_bot.png"
+                HeightRequest="150"
+                Aspect="AspectFit"
+                SemanticProperties.Description="dot net bot" />
+
+            <Label
+                Text="Microsoft Entra ID Authentication"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Text="Sign in with your Microsoft account"
+                Style="{StaticResource SubHeadline}"
+                SemanticProperties.HeadingLevel="Level2"
+                HorizontalTextAlignment="Center" />
+
+            <!-- Login Button -->
+            <Button
+                x:Name="LoginBtn"
+                Text="Sign In with Microsoft"
+                SemanticProperties.Hint="Sign in with your Microsoft Entra ID account"
+                Clicked="OnLoginClicked"
+                HorizontalOptions="Fill"
+                BackgroundColor="#0078D4" />
+
+            <!-- Logout Button -->
+            <Button
+                x:Name="LogoutBtn"
+                Text="Sign Out"
+                SemanticProperties.Hint="Sign out of your Microsoft account"
+                Clicked="OnLogoutClicked"
+                HorizontalOptions="Fill"
+                IsVisible="False"
+                BackgroundColor="#767676" />
+
+            <!-- Status Display -->
+            <Frame
+                x:Name="StatusFrame"
+                BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#2D2D2D}"
+                Padding="15"
+                CornerRadius="10"
+                IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        x:Name="StatusLabel"
+                        Text="Not signed in"
+                        FontSize="16"
+                        HorizontalTextAlignment="Center" />
+                    <Label
+                        x:Name="UserNameLabel"
+                        Text=""
+                        FontSize="14"
+                        TextColor="{AppThemeBinding Light=#666666, Dark=#AAAAAA}"
+                        HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Activity Indicator -->
+            <ActivityIndicator
+                x:Name="LoadingIndicator"
+                IsRunning="False"
+                IsVisible="False"
+                Color="#0078D4" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

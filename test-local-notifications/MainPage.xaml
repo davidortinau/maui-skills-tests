@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestLocalNotifications.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25"
+            VerticalOptions="Center">
+            <Image
+                Source="dotnet_bot.png"
+                HeightRequest="185"
+                Aspect="AspectFit"
+                SemanticProperties.Description="dot net bot in a submarine number ten" />
+
+            <Label
+                Text="Local Notifications Test"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                x:Name="StatusLabel"
+                Text="Tap a button to send a notification"
+                Style="{StaticResource SubHeadline}"
+                SemanticProperties.HeadingLevel="Level2" />
+
+            <Button
+                x:Name="SendNowBtn"
+                Text="Send Immediate Notification" 
+                SemanticProperties.Hint="Sends a notification immediately"
+                Clicked="OnSendNowClicked"
+                HorizontalOptions="Fill" />
+
+            <Button
+                x:Name="ScheduleBtn"
+                Text="Schedule Notification (5 seconds)" 
+                SemanticProperties.Hint="Schedules a notification for 5 seconds later"
+                Clicked="OnScheduleClicked"
+                HorizontalOptions="Fill" />
+            
+            <Label
+                x:Name="NotificationResultLabel"
+                Text=""
+                FontSize="14"
+                TextColor="Green"
+                HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

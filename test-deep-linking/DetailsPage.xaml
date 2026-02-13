@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestDeepLinking.DetailsPage"
+             Title="Details">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="25"
+            VerticalOptions="Center">
+
+            <Label
+                Text="Deep Link Received!"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Frame
+                BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#2D2D2D}"
+                Padding="20"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    
+                    <Label
+                        Text="URL Parameters"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+                    
+                    <Label
+                        x:Name="UrlLabel"
+                        Text="Full URL: (none)"
+                        FontSize="14" />
+                    
+                    <Label
+                        x:Name="IdLabel"
+                        Text="ID: (none)"
+                        FontSize="14" />
+                    
+                    <Label
+                        x:Name="NameLabel"
+                        Text="Name: (none)"
+                        FontSize="14" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button
+                Text="Go Back"
+                Clicked="OnBackClicked"
+                HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:TestCustomHandlers.Controls"
+             x:Class="TestCustomHandlers.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25"
+            VerticalOptions="Center">
+
+            <Label
+                Text="Custom Handler Test"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                Text="Borderless Entry (Custom Handler)"
+                FontSize="16"
+                SemanticProperties.HeadingLevel="Level2" />
+
+            <!-- BorderlessEntry: Uses custom handler mapper to remove borders -->
+            <controls:BorderlessEntry
+                x:Name="BorderlessEntryControl"
+                Placeholder="Type here (borderless)"
+                BackgroundColor="#F0F0F0"
+                HeightRequest="44"
+                HorizontalOptions="Fill" />
+
+            <Label
+                Text="Regular Entry (Default Style)"
+                FontSize="16"
+                Margin="0,20,0,0"
+                SemanticProperties.HeadingLevel="Level2" />
+
+            <!-- Regular Entry: Default platform styling with borders -->
+            <Entry
+                x:Name="RegularEntryControl"
+                Placeholder="Type here (with border)"
+                HeightRequest="44"
+                HorizontalOptions="Fill" />
+
+            <Label
+                x:Name="StatusLabel"
+                Text="Enter text in either field to see the difference"
+                FontSize="14"
+                TextColor="Gray"
+                HorizontalOptions="Center"
+                Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

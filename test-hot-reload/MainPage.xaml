@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    ╔══════════════════════════════════════════════════════════════════════════════╗
+    ║                    HOT RELOAD TEST PAGE                                       ║
+    ╠══════════════════════════════════════════════════════════════════════════════╣
+    ║  XAML HOT RELOAD TEST:                                                        ║
+    ║  1. Run app with F5 (debugger attached) in Debug configuration                ║
+    ║  2. Change any text value below (e.g., "Hot Reload Test" → "My New Title")   ║
+    ║  3. Save file (Ctrl+S / Cmd+S)                                                ║
+    ║  4. Changes should appear IMMEDIATELY without restart                         ║
+    ║                                                                               ║
+    ║  TRY THESE CHANGES:                                                           ║
+    ║  - Change BackgroundColor="#512BD4" to "#FF5733" (orange)                    ║
+    ║  - Change StatusLabel Text to anything else                                   ║
+    ║  - Change button colors or text                                               ║
+    ╚══════════════════════════════════════════════════════════════════════════════╝
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestHotReload.MainPage"
+             BackgroundColor="#512BD4">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="20"
+            VerticalOptions="Center">
+            
+            <!-- XAML Hot Reload Test: Change this text and save -->
+            <Label
+                x:Name="TitleLabel"
+                Text="🔥 Hot Reload Test"
+                FontSize="32"
+                FontAttributes="Bold"
+                TextColor="White"
+                HorizontalOptions="Center" />
+
+            <!-- Status indicator - change text to verify XAML hot reload -->
+            <Frame
+                BackgroundColor="White"
+                CornerRadius="15"
+                Padding="20"
+                HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    
+                    <Label
+                        x:Name="StatusLabel"
+                        Text="Change this text in XAML and save!"
+                        FontSize="18"
+                        TextColor="#512BD4"
+                        HorizontalOptions="Center"
+                        HorizontalTextAlignment="Center" />
+
+                    <!-- Counter for C# Hot Reload test -->
+                    <Label
+                        x:Name="CounterLabel"
+                        Text="Counter: 0"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="#333333"
+                        HorizontalOptions="Center" />
+
+                    <Button
+                        x:Name="CounterBtn"
+                        Text="Click to Test C# Hot Reload"
+                        BackgroundColor="#512BD4"
+                        TextColor="White"
+                        FontSize="16"
+                        Clicked="OnCounterClicked"
+                        CornerRadius="10"
+                        HeightRequest="50" />
+
+                    <!-- Timestamp shows when code-behind was last executed -->
+                    <Label
+                        x:Name="TimestampLabel"
+                        Text="Tap button to see timestamp"
+                        FontSize="12"
+                        TextColor="Gray"
+                        HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Instructions Frame -->
+            <Frame
+                BackgroundColor="#FFFFCC"
+                CornerRadius="10"
+                Padding="15">
+                <VerticalStackLayout Spacing="5">
+                    <Label
+                        Text="📋 Hot Reload Checklist:"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        TextColor="#333" />
+                    <Label
+                        Text="✓ Debug configuration (not Release)"
+                        FontSize="14"
+                        TextColor="#555" />
+                    <Label
+                        Text="✓ Started with F5 (debugger attached)"
+                        FontSize="14"
+                        TextColor="#555" />
+                    <Label
+                        Text="✓ File saved after changes"
+                        FontSize="14"
+                        TextColor="#555" />
+                    <Label
+                        Text="✓ For C#: re-trigger code path after save"
+                        FontSize="14"
+                        TextColor="#555" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

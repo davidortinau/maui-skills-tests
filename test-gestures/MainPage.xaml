@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestGestures.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25"
+            VerticalOptions="Center">
+
+            <!-- Gesture Status Display -->
+            <Border BackgroundColor="#2B0B98" Padding="20" StrokeShape="RoundRectangle 10">
+                <Label x:Name="GestureStatusLabel"
+                       Text="Perform a gesture to see the result"
+                       TextColor="White"
+                       FontSize="18"
+                       HorizontalTextAlignment="Center" />
+            </Border>
+
+            <!-- XAML-based TapGestureRecognizer on Image -->
+            <Label Text="XAML Gestures" FontSize="16" FontAttributes="Bold" />
+            
+            <Image
+                x:Name="TappableImage"
+                Source="dotnet_bot.png"
+                HeightRequest="120"
+                Aspect="AspectFit"
+                BackgroundColor="#E8E8E8">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnImageTapped" NumberOfTapsRequired="1" />
+                    <TapGestureRecognizer Tapped="OnImageDoubleTapped" NumberOfTapsRequired="2" />
+                </Image.GestureRecognizers>
+            </Image>
+            <Label Text="Tap or double-tap the image above" 
+                   FontSize="12" 
+                   HorizontalTextAlignment="Center"
+                   TextColor="Gray" />
+
+            <!-- XAML-based SwipeGestureRecognizer for delete action -->
+            <Label Text="Swipe Items to Delete (XAML)" FontSize="16" FontAttributes="Bold" Margin="0,20,0,0" />
+            
+            <Border x:Name="SwipeItem1" 
+                    BackgroundColor="#4CAF50" 
+                    Padding="20" 
+                    StrokeShape="RoundRectangle 8"
+                    Shadow="{Shadow Brush=Black, Opacity=0.3, Offset='2,2'}">
+                <Border.GestureRecognizers>
+                    <SwipeGestureRecognizer Direction="Left" Threshold="100" Swiped="OnSwipeToDelete" />
+                    <SwipeGestureRecognizer Direction="Right" Swiped="OnSwipeRight" />
+                </Border.GestureRecognizers>
+                <Label Text="Item 1 - Swipe left to delete" TextColor="White" FontSize="16" />
+            </Border>
+
+            <Border x:Name="SwipeItem2" 
+                    BackgroundColor="#2196F3" 
+                    Padding="20" 
+                    StrokeShape="RoundRectangle 8"
+                    Shadow="{Shadow Brush=Black, Opacity=0.3, Offset='2,2'}">
+                <Border.GestureRecognizers>
+                    <SwipeGestureRecognizer Direction="Left" Threshold="100" Swiped="OnSwipeToDelete" />
+                    <SwipeGestureRecognizer Direction="Right" Swiped="OnSwipeRight" />
+                </Border.GestureRecognizers>
+                <Label Text="Item 2 - Swipe left to delete" TextColor="White" FontSize="16" />
+            </Border>
+
+            <Border x:Name="SwipeItem3" 
+                    BackgroundColor="#FF9800" 
+                    Padding="20" 
+                    StrokeShape="RoundRectangle 8"
+                    Shadow="{Shadow Brush=Black, Opacity=0.3, Offset='2,2'}">
+                <Border.GestureRecognizers>
+                    <SwipeGestureRecognizer Direction="Left" Threshold="100" Swiped="OnSwipeToDelete" />
+                    <SwipeGestureRecognizer Direction="Right" Swiped="OnSwipeRight" />
+                </Border.GestureRecognizers>
+                <Label Text="Item 3 - Swipe left to delete" TextColor="White" FontSize="16" />
+            </Border>
+
+            <!-- Code-behind gestures section -->
+            <Label Text="Code-Behind Gestures" FontSize="16" FontAttributes="Bold" Margin="0,20,0,0" />
+            
+            <Label x:Name="CodeBehindLabel"
+                   Text="Tap me! (added via code)"
+                   FontSize="18"
+                   BackgroundColor="#9C27B0"
+                   TextColor="White"
+                   Padding="20"
+                   HorizontalTextAlignment="Center" />
+
+            <BoxView x:Name="SwipeBox"
+                     Color="#00BCD4"
+                     HeightRequest="80"
+                     CornerRadius="8" />
+            <Label Text="Swipe up/down on the box above (code-behind)" 
+                   FontSize="12" 
+                   HorizontalTextAlignment="Center"
+                   TextColor="Gray" />
+
+            <!-- Reset Button -->
+            <Button
+                x:Name="ResetBtn"
+                Text="Reset Items" 
+                Clicked="OnResetClicked"
+                BackgroundColor="#607D8B"
+                TextColor="White"
+                Margin="0,20,0,30"
+                HorizontalOptions="Fill" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

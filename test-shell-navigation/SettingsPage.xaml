@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestShellNavigation.SettingsPage"
+             Title="Settings">
+
+    <VerticalStackLayout
+        Padding="30,0"
+        Spacing="25"
+        VerticalOptions="Center">
+
+        <Label
+            Text="Settings Page"
+            Style="{StaticResource Headline}"
+            HorizontalOptions="Center"
+            SemanticProperties.HeadingLevel="Level1" />
+
+        <Label
+            x:Name="ParameterLabel"
+            Text="No parameter received"
+            HorizontalOptions="Center"
+            SemanticProperties.HeadingLevel="Level2" />
+
+        <Label
+            Text="Configure your app settings here."
+            HorizontalOptions="Center" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

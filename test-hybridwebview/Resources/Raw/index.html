@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HybridWebView Test</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; padding: 20px; }
+        button { padding: 10px 20px; margin: 5px; font-size: 16px; }
+        #result { margin-top: 20px; padding: 10px; background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>HybridWebView Test</h1>
+    <p>This page demonstrates JavaScript ↔ C# communication.</p>
+    
+    <button onclick="callCSharp()">Call C# from JS</button>
+    <button onclick="addNumbers(5, 3)">Add 5 + 3 in C#</button>
+    
+    <div id="result">Results will appear here...</div>
+
+    <script>
+        // Function that C# can call
+        function showMessage(message) {
+            document.getElementById('result').innerHTML = 'From C#: ' + message;
+            return 'Message received: ' + message;
+        }
+        
+        // Function to call C# method
+        async function callCSharp() {
+            try {
+                const result = await window.HybridWebView.invokeMethodAsync('GreetFromJs', 'Hello from JavaScript!');
+                document.getElementById('result').innerHTML = 'C# returned: ' + result;
+            } catch (e) {
+                document.getElementById('result').innerHTML = 'Error: ' + e.message;
+            }
+        }
+        
+        // Function to call C# method with parameters
+        async function addNumbers(a, b) {
+            try {
+                const result = await window.HybridWebView.invokeMethodAsync('AddNumbers', a, b);
+                document.getElementById('result').innerHTML = a + ' + ' + b + ' = ' + result;
+            } catch (e) {
+                document.getElementById('result').innerHTML = 'Error: ' + e.message;
+            }
+        }
+        
+        // Notify C# that page is ready
+        window.addEventListener('load', function() {
+            console.log('Page loaded');
+        });
+    </script>
+</body>
+</html>

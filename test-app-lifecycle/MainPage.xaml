@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestAppLifecycle.MainPage"
+             Title="App Lifecycle Test">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20" RowSpacing="15">
+        
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Label
+                Text="App Lifecycle Demo"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+            <Label
+                Text="Background/resume the app to see lifecycle events"
+                FontSize="14"
+                TextColor="Gray"
+                HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <!-- Counter with state persistence -->
+        <Frame Grid.Row="1" BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#2A2A2A}" Padding="15">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="State Persistence Test" FontAttributes="Bold" />
+                <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                    <Button
+                        x:Name="CounterBtn"
+                        Text="Count: 0"
+                        Clicked="OnCounterClicked"
+                        WidthRequest="150" />
+                    <Button
+                        Text="Clear"
+                        Clicked="OnClearClicked"
+                        BackgroundColor="Gray" />
+                </HorizontalStackLayout>
+                <Label x:Name="StateLabel" 
+                       Text="Click counter, then background the app. State is saved!"
+                       FontSize="12"
+                       TextColor="Gray"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Lifecycle Events Log -->
+        <Frame Grid.Row="2" BackgroundColor="{AppThemeBinding Light=#FAFAFA, Dark=#1A1A1A}" Padding="10">
+            <Grid RowDefinitions="Auto,*">
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="Lifecycle Events" FontAttributes="Bold" VerticalOptions="Center" />
+                    <Button Text="Clear Log" Clicked="OnClearLogClicked" 
+                            BackgroundColor="Transparent" TextColor="Red" 
+                            FontSize="12" Padding="5,0" />
+                </HorizontalStackLayout>
+                <ScrollView Grid.Row="1" x:Name="LogScrollView">
+                    <Label x:Name="EventLogLabel" 
+                           Text="Waiting for lifecycle events..."
+                           FontFamily="Courier New"
+                           FontSize="11"
+                           LineBreakMode="WordWrap" />
+                </ScrollView>
+            </Grid>
+        </Frame>
+        
+    </Grid>
+
+</ContentPage>

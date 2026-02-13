@@ -1,0 +1,11 @@
+/Users/davidortinau/work/maui-skills-tests/test-unit-testing/obj/Debug/net10.0/TestUnitTesting.GeneratedMSBuildEditorConfig.editorconfig
+/Users/davidortinau/work/maui-skills-tests/test-unit-testing/obj/Debug/net10.0/TestUnitTesting.AssemblyInfoInputs.cache
+/Users/davidortinau/work/maui-skills-tests/test-unit-testing/obj/Debug/net10.0/TestUnitTesting.AssemblyInfo.cs
+/Users/davidortinau/work/maui-skills-tests/test-unit-testing/obj/Debug/net10.0/TestUnitTesting.csproj.CoreCompileInputs.cache
+/Users/davidortinau/work/maui-skills-tests/test-unit-testing/bin/Debug/net10.0/TestUnitTesting.deps.json
+/Users/davidortinau/work/maui-skills-tests/test-unit-testing/bin/Debug/net10.0/TestUnitTesting.dll
+/Users/davidortinau/work/maui-skills-tests/test-unit-testing/bin/Debug/net10.0/TestUnitTesting.pdb
+/Users/davidortinau/work/maui-skills-tests/test-unit-testing/obj/Debug/net10.0/TestUnitTesting.dll
+/Users/davidortinau/work/maui-skills-tests/test-unit-testing/obj/Debug/net10.0/refint/TestUnitTesting.dll
+/Users/davidortinau/work/maui-skills-tests/test-unit-testing/obj/Debug/net10.0/TestUnitTesting.pdb
+/Users/davidortinau/work/maui-skills-tests/test-unit-testing/obj/Debug/net10.0/ref/TestUnitTesting.dll

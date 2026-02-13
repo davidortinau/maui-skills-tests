@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestFileHandling.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25"
+            VerticalOptions="Center">
+
+            <Label
+                Text="File Handling Test"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1"
+                HorizontalOptions="Center" />
+
+            <Button
+                x:Name="PickFileBtn"
+                Text="Pick a File"
+                SemanticProperties.Hint="Opens file picker to select a file"
+                Clicked="OnPickFileClicked"
+                HorizontalOptions="Fill" />
+
+            <Button
+                x:Name="PickTextFileBtn"
+                Text="Pick a Text File"
+                SemanticProperties.Hint="Opens file picker to select a text file and read contents"
+                Clicked="OnPickTextFileClicked"
+                HorizontalOptions="Fill" />
+
+            <Button
+                x:Name="SaveFileBtn"
+                Text="Save Sample File"
+                SemanticProperties.Hint="Saves a sample file to app data directory"
+                Clicked="OnSaveFileClicked"
+                HorizontalOptions="Fill" />
+
+            <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}"
+                   Padding="15"
+                   CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="File Info:" FontAttributes="Bold" />
+                    <Label x:Name="FileNameLabel" Text="Name: (none selected)" />
+                    <Label x:Name="FilePathLabel" Text="Path: (none selected)" TextColor="Gray" FontSize="12" />
+                    <Label x:Name="ContentTypeLabel" Text="Type: (none selected)" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}"
+                   Padding="15"
+                   CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="File Contents:" FontAttributes="Bold" />
+                    <Label x:Name="FileContentsLabel" 
+                           Text="(no contents to display)" 
+                           MaxLines="10"
+                           LineBreakMode="TailTruncation" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label x:Name="StatusLabel" 
+                   Text="" 
+                   TextColor="Green"
+                   HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

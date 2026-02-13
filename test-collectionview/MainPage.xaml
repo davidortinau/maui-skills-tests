@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:TestCollectionView.Models"
+             xmlns:viewmodels="clr-namespace:TestCollectionView.ViewModels"
+             x:Class="TestCollectionView.MainPage"
+             x:DataType="viewmodels:MainViewModel"
+             Title="Items List">
+
+    <Grid RowDefinitions="Auto,*" Padding="16">
+        <Label Text="CollectionView Demo"
+               FontSize="24"
+               FontAttributes="Bold"
+               Margin="0,0,0,16" />
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Items}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Item">
+                    <Frame Margin="0,0,0,8"
+                           Padding="12"
+                           BorderColor="{StaticResource Gray200}"
+                           CornerRadius="8"
+                           HasShadow="False">
+                        <HorizontalStackLayout Spacing="12">
+                            <Image Source="{Binding ImageUrl}"
+                                   WidthRequest="60"
+                                   HeightRequest="60"
+                                   Aspect="AspectFit" />
+                            <VerticalStackLayout VerticalOptions="Center">
+                                <Label Text="{Binding Name}"
+                                       FontSize="18"
+                                       FontAttributes="Bold" />
+                                <Label Text="{Binding Description}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray500}" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

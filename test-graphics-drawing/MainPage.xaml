@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:TestGraphicsDrawing"
+             x:Class="TestGraphicsDrawing.MainPage">
+
+    <ContentPage.Resources>
+        <local:PieChartDrawable x:Key="pieChartDrawable" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Label
+                Text="Custom Pie Chart"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <GraphicsView
+                x:Name="PieChartView"
+                Drawable="{StaticResource pieChartDrawable}"
+                HeightRequest="400"
+                WidthRequest="400"
+                HorizontalOptions="Center"
+                BackgroundColor="White" />
+
+            <Button
+                x:Name="RefreshBtn"
+                Text="Refresh Chart"
+                SemanticProperties.Hint="Refreshes the pie chart"
+                Clicked="OnRefreshClicked"
+                HorizontalOptions="Fill" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TestDataBinding.ViewModels"
+             x:Class="TestDataBinding.MainPage"
+             x:DataType="vm:MainViewModel">
+
+    <ContentPage.BindingContext>
+        <vm:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            
+            <!-- Greeting that updates when UserName changes -->
+            <Label
+                Text="{Binding Greeting}"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <!-- Two-way binding: editing updates ViewModel -->
+            <Entry
+                Text="{Binding UserName, Mode=TwoWay}"
+                Placeholder="Enter your name"
+                SemanticProperties.Hint="Type your name to see the greeting update" />
+
+            <!-- Counter display with StringFormat -->
+            <Label
+                Text="{Binding Counter, StringFormat='Count: {0}'}"
+                FontSize="24"
+                HorizontalOptions="Center" />
+
+            <!-- Message that updates via command -->
+            <Label
+                Text="{Binding Message}"
+                FontSize="18"
+                HorizontalOptions="Center"
+                TextColor="Gray" />
+
+            <!-- Command binding -->
+            <Button
+                Text="Increment Counter"
+                Command="{Binding IncrementCommand}"
+                HorizontalOptions="Fill" />
+
+            <Button
+                Text="Update Message"
+                Command="{Binding UpdateMessageCommand}"
+                HorizontalOptions="Fill" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestDeepLinking.MainPage"
+             Title="Home">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25"
+            VerticalOptions="Center">
+            <Image
+                Source="dotnet_bot.png"
+                HeightRequest="185"
+                Aspect="AspectFit"
+                SemanticProperties.Description="dot net bot in a submarine number ten" />
+
+            <Label
+                Text="Deep Linking Demo"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                Text="Test deep links with these URLs:"
+                Style="{StaticResource SubHeadline}"
+                SemanticProperties.HeadingLevel="Level2" />
+
+            <Frame
+                BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#2D2D2D}"
+                Padding="15"
+                CornerRadius="8">
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="testdeeplinking://details?id=123&amp;name=TestItem"
+                        FontFamily="Courier"
+                        FontSize="12" />
+                    <Label
+                        Text="testdeeplinking://item/456"
+                        FontFamily="Courier"
+                        FontSize="12" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button
+                x:Name="CounterBtn"
+                Text="Click me" 
+                SemanticProperties.Hint="Counts the number of times you click"
+                Clicked="OnCounterClicked"
+                HorizontalOptions="Fill" />
+            
+            <Button
+                Text="Test Navigate to Details"
+                Clicked="OnTestNavigateClicked"
+                HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

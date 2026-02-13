@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestSafeArea.MainPage"
+             SafeAreaEdges="None">
+    
+    <!-- Edge-to-edge content: SafeAreaEdges="None" on ContentPage allows content to extend under status bar -->
+    <Grid RowDefinitions="Auto,*,Auto" SafeAreaEdges="None">
+        
+        <!-- SECTION 1: Edge-to-edge header that extends UNDER the status bar -->
+        <Grid BackgroundColor="#6750A4" SafeAreaEdges="None">
+            <!-- Content inside header has manual padding to account for status bar -->
+            <Label Text="Edge-to-Edge Header"
+                   TextColor="White"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   Margin="20,50,20,20"
+                   HorizontalOptions="Center" />
+        </Grid>
+        
+        <!-- SECTION 2: Protected content area that respects safe areas -->
+        <ScrollView Grid.Row="1" SafeAreaEdges="Container">
+            <VerticalStackLayout Padding="20" Spacing="15">
+                
+                <Label Text="Safe Area Demo"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       SemanticProperties.HeadingLevel="Level1" />
+                
+                <Frame BackgroundColor="#E8DEF8" Padding="15" CornerRadius="10">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="SafeAreaEdges Values:" FontAttributes="Bold" />
+                        <Label Text="• None - Edge-to-edge (no padding)" />
+                        <Label Text="• Container - Respects bars/notch" />
+                        <Label Text="• SoftInput - Avoids keyboard" />
+                        <Label Text="• All - Respects all insets" />
+                    </VerticalStackLayout>
+                </Frame>
+                
+                <Frame BackgroundColor="#D0BCFF" Padding="15" CornerRadius="10">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="This Page Demonstrates:" FontAttributes="Bold" />
+                        <Label Text="1. ContentPage SafeAreaEdges=None (edge-to-edge)" />
+                        <Label Text="2. Header extends under status bar" />
+                        <Label Text="3. Body uses Container (protected)" />
+                        <Label Text="4. Footer uses SoftInput (keyboard-aware)" />
+                    </VerticalStackLayout>
+                </Frame>
+                
+                <Image Source="dotnet_bot.png"
+                       HeightRequest="150"
+                       Aspect="AspectFit"
+                       SemanticProperties.Description="dot net bot" />
+                
+                <Button x:Name="CounterBtn"
+                        Text="Click me"
+                        BackgroundColor="#6750A4"
+                        TextColor="White"
+                        Clicked="OnCounterClicked"
+                        HorizontalOptions="Fill" />
+                
+            </VerticalStackLayout>
+        </ScrollView>
+        
+        <!-- SECTION 3: Keyboard-aware footer with SoftInput on bottom edge -->
+        <Grid Grid.Row="2"
+              BackgroundColor="#F3EDF7"
+              Padding="15"
+              SafeAreaEdges="Container, Container, Container, SoftInput">
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Fill">
+                <Entry Placeholder="Type a message (keyboard avoidance demo)..."
+                       HorizontalOptions="FillAndExpand"
+                       BackgroundColor="White" />
+                <Button Text="Send"
+                        BackgroundColor="#6750A4"
+                        TextColor="White" />
+            </HorizontalStackLayout>
+        </Grid>
+        
+    </Grid>
+
+</ContentPage>

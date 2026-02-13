@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TestSqliteDatabase.ViewModels"
+             xmlns:models="clr-namespace:TestSqliteDatabase.Models"
+             x:Class="TestSqliteDatabase.MainPage"
+             x:DataType="vm:MainPageViewModel"
+             Title="Todo Items">
+
+    <Grid RowDefinitions="Auto,*" Padding="20">
+        
+        <!-- Add Item Section -->
+        <HorizontalStackLayout Grid.Row="0" Spacing="10">
+            <Entry Placeholder="Enter item name" 
+                   Text="{Binding NewItemName}"
+                   HorizontalOptions="FillAndExpand"
+                   MinimumWidthRequest="200" />
+            <Button Text="Add" 
+                    Command="{Binding AddItemCommand}" />
+        </HorizontalStackLayout>
+        
+        <!-- Items List -->
+        <CollectionView Grid.Row="1" 
+                        ItemsSource="{Binding Items}"
+                        Margin="0,20,0,0">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="No items yet" 
+                           FontSize="18" 
+                           TextColor="Gray" 
+                           HorizontalOptions="Center" />
+                    <Label Text="Add your first item above" 
+                           FontSize="14" 
+                           TextColor="Gray" 
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:TodoItem">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Delete" 
+                                           BackgroundColor="Red"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainPageViewModel}}, Path=DeleteItemCommand}"
+                                           CommandParameter="{Binding}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Border Stroke="LightGray" 
+                                StrokeThickness="1" 
+                                Padding="15"
+                                Margin="0,5">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <CheckBox Grid.Column="0"
+                                          IsChecked="{Binding Done}"
+                                          VerticalOptions="Center">
+                                    <CheckBox.GestureRecognizers>
+                                        <TapGestureRecognizer 
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainPageViewModel}}, Path=ToggleDoneCommand}"
+                                            CommandParameter="{Binding}" />
+                                    </CheckBox.GestureRecognizers>
+                                </CheckBox>
+                                <Label Grid.Column="1"
+                                       Text="{Binding Name}"
+                                       FontSize="16"
+                                       VerticalOptions="Center"
+                                       TextDecorations="{Binding Done, Converter={StaticResource BoolToStrikethroughConverter}}" />
+                                <Label Grid.Column="2"
+                                       Text="{Binding Id, StringFormat='#{0}'}"
+                                       FontSize="12"
+                                       TextColor="Gray"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestAccessibility.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <!-- Meaningful image: Add SemanticProperties.Description -->
+            <Image
+                Source="dotnet_bot.png"
+                HeightRequest="185"
+                Aspect="AspectFit"
+                SemanticProperties.Description="The dot net bot mascot inside submarine number ten" />
+
+            <!-- Decorative image: Hide from accessibility tree -->
+            <Image
+                Source="dotnet_bot.png"
+                HeightRequest="50"
+                Aspect="AspectFit"
+                Opacity="0.3"
+                AutomationProperties.IsInAccessibleTree="False" />
+
+            <!-- Page title: HeadingLevel.Level1, no Description on Label -->
+            <Label
+                Text="Hello, World!"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <!-- Section heading: HeadingLevel.Level2, no Description (let Text speak) -->
+            <Label
+                Text="Welcome to .NET Multi-platform App UI"
+                Style="{StaticResource SubHeadline}"
+                SemanticProperties.HeadingLevel="Level2" />
+
+            <!-- Interactive button with Hint for screen reader context -->
+            <Button
+                x:Name="CounterBtn"
+                Text="Click me" 
+                SemanticProperties.Hint="Double tap to increment the counter"
+                Clicked="OnCounterClicked"
+                HorizontalOptions="Fill" />
+
+            <!-- Icon-only button: Must have Description -->
+            <ImageButton
+                x:Name="InfoBtn"
+                Source="dotnet_bot.png"
+                HeightRequest="44"
+                WidthRequest="44"
+                SemanticProperties.Description="Get more information"
+                SemanticProperties.Hint="Double tap to view help details"
+                Clicked="OnInfoClicked" />
+
+            <!-- Entry: Use Placeholder for context, avoid Description on Android -->
+            <Entry
+                x:Name="NameEntry"
+                Placeholder="Enter your name"
+                SemanticProperties.Hint="Type your full name here" />
+
+            <!-- Status label for announcements -->
+            <Label
+                x:Name="StatusLabel"
+                Text=""
+                TextColor="Green"
+                FontAttributes="Bold" />
+
+            <!-- Decorative container: Hide entire group from accessibility tree -->
+            <Grid AutomationProperties.ExcludedWithChildren="True"
+                  HeightRequest="20">
+                <BoxView Color="LightGray" />
+            </Grid>
+
+            <!-- Submit button with clear description -->
+            <Button
+                x:Name="SubmitBtn"
+                Text="Submit"
+                SemanticProperties.Description="Submit your name"
+                SemanticProperties.Hint="Double tap to submit the form"
+                Clicked="OnSubmitClicked"
+                HorizontalOptions="Fill" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

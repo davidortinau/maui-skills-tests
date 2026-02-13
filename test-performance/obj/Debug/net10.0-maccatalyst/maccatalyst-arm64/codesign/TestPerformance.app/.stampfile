@@ -1,0 +1,1 @@
+-v --force --timestamp=none --sign - --entitlements /Users/davidortinau/work/maui-skills-tests/test-performance/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/Entitlements.xcent /Users/davidortinau/work/maui-skills-tests/test-performance/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/TestPerformance.app

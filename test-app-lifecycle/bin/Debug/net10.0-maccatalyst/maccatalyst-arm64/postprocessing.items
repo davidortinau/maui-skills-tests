@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <_PostProcessingItem Include="TestAppLifecycle.app/Contents/MacOS/TestAppLifecycle">
+      <IsAppExtension>false</IsAppExtension>
+      <BCSymbolMapName>TestAppLifecycle.bcsymbolmap</BCSymbolMapName>
+      <NoDSymUtil>true</NoDSymUtil>
+      <dSYMSourcePathExists>false</dSYMSourcePathExists>
+      <NoSymbolStrip>true</NoSymbolStrip>
+      <dSYMInfoPlistRelativePath>TestAppLifecycle.app.dSYM\Contents\Info.plist</dSYMInfoPlistRelativePath>
+      <SymbolFile>/Users/davidortinau/work/maui-skills-tests/test-app-lifecycle/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/mtouch-symbols.list</SymbolFile>
+      <DSymName>TestAppLifecycle.app.dSYM</DSymName>
+      <SourceProjectPath>/Users/davidortinau/work/maui-skills-tests/test-app-lifecycle</SourceProjectPath>
+      <IsXPCService></IsXPCService>
+    </_PostProcessingItem>
+  </ItemGroup>
+</Project>

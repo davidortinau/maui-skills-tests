@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TestGeolocation.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25"
+            VerticalOptions="Center">
+
+            <Label
+                Text="Geolocation Test"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1"
+                HorizontalOptions="Center" />
+
+            <Button
+                x:Name="GetLocationBtn"
+                Text="Get Current Location"
+                SemanticProperties.Hint="Gets the user's current GPS location"
+                Clicked="OnGetLocationClicked"
+                HorizontalOptions="Fill" />
+
+            <ActivityIndicator
+                x:Name="LoadingIndicator"
+                IsRunning="False"
+                IsVisible="False"
+                HeightRequest="40" />
+
+            <Frame
+                x:Name="LocationFrame"
+                Padding="15"
+                CornerRadius="10"
+                IsVisible="False"
+                BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}">
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="Location Data"
+                        FontAttributes="Bold"
+                        FontSize="16" />
+                    <Label x:Name="LatitudeLabel" Text="Latitude: --" />
+                    <Label x:Name="LongitudeLabel" Text="Longitude: --" />
+                    <Label x:Name="AccuracyLabel" Text="Accuracy: --" />
+                    <Label x:Name="TimestampLabel" Text="Timestamp: --" FontSize="12" TextColor="Gray" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label
+                x:Name="StatusLabel"
+                Text=""
+                TextColor="Gray"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="ErrorLabel"
+                Text=""
+                TextColor="Red"
+                HorizontalOptions="Center"
+                IsVisible="False" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
